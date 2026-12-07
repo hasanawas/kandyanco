@@ -1,9 +1,11 @@
 // Central place for business details. Edit here and the whole site updates.
+import { asset } from "./image-loader";
 
 export const site = {
   name: "Kandyan",
   legalName: "Kandyan & Co (Pvt) Ltd",
-  url: "https://www.kandyanco.com",
+  // Public address of the site, used for SEO links. Set NEXT_PUBLIC_SITE_URL when hosting elsewhere.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kandyanco.com",
   tagline: "Authentic Sri Lankan Crafted Milk Drinks",
   description:
     "Kandyan Milk Collection: authentic Sri Lankan crafted milk drinks. Golden Almond, Royal Falooda and Velvet Pistachio in sterilized 180ml glass bottles, made by Kandyan & Co (Pvt) Ltd, Mawanella.",
@@ -26,7 +28,7 @@ export const site = {
   },
   cartonSize: 63,
   bottleSize: "180ml",
-  catalogue: "/kandyan-catalogue.pdf",
+  catalogue: asset("/kandyan-catalogue.pdf"),
 } as const;
 
 export function whatsappLink(message?: string) {

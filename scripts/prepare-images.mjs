@@ -80,6 +80,8 @@ const bottles = {
 };
 for (const [src, name] of Object.entries(bottles)) {
   await cutout(src, `${name}.png`);
+  // lighter WebP for the site (PNG is kept for building the sharing image)
+  await sharp(out("images/bottles", `${name}.png`)).resize({ height: 1000 }).webp({ quality: 82, alphaQuality: 90 }).toFile(out("images/bottles", `${name}.webp`));
   // studio photo on white, for galleries and social sharing
   await sharp(path.join(root, src))
     .extract({ left: 1900, top: 0, width: 2600, height: 4267 })
