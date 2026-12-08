@@ -42,7 +42,7 @@ export function Header() {
         <div className="w">
           <nav aria-label="Main">
             <Link href="/" aria-label="Kandyan home">
-              <img className="lg" src={asset("/images/brand/kandyan-logo.png")} alt="Kandyan" width={900} height={344} />
+              <img className="lg" src={asset("/images/brand/kandyan-logo.webp")} alt="Kandyan" width={900} height={344} />
             </Link>
             <ul className="dk">
               {nav.map((n) => (
@@ -51,17 +51,32 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <a className="btn mag dk" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
-            <button id="mb" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>Menu</button>
+            <a className="btn mag dk" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
+            <button id="mb" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}><i /><i /><i /></button>
           </nav>
         </div>
       </header>
+      <div id="mbg" className={open ? "o" : ""} onClick={() => setOpen(false)} aria-hidden="true" />
       <div id="menu" className={open ? "o" : ""} role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!open}>
-        <button className="x" onClick={() => setOpen(false)}>Close</button>
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</Link>
-        ))}
-        <a href={whatsappLink()} target="_blank" rel="noopener" onClick={() => setOpen(false)}>WhatsApp</a>
+        <button className="x" aria-label="Close menu" onClick={() => setOpen(false)}><i /><i /></button>
+        <img className="ml" src={asset("/images/brand/kandyan-logo-light.webp")} alt="" width={480} height={183} />
+        <nav aria-label="Mobile">
+          {nav.map((n, i) => (
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={isOn(n.href) ? "on" : ""}
+              style={{ "--i": i } as React.CSSProperties}>
+              <span>0{i + 1}</span>{n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mth" aria-hidden="true">
+          {["/images/fw/photo-almond.webp", "/images/seedra/photo-mango.webp", "/images/fw/photo-falooda.webp", "/images/seedra/photo-grape.webp"].map((src) => (
+            <img key={src} src={asset(src)} alt="" loading="lazy" width={720} height={984} />
+          ))}
+        </div>
+        <div className="mf">
+          <a className="btn yl" href={whatsappLink()} target="_blank" rel="noopener" onClick={() => setOpen(false)}><IconWhatsApp size={20} />Enquiry</a>
+          {site.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}><IconPhone />{p.display}</a>)}
+        </div>
       </div>
     </>
   );

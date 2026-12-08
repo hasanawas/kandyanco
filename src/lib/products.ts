@@ -23,7 +23,7 @@ export const products: Product[] = [
     text: "Real almonds and cardamom. Rich, creamy and smooth.",
     specs: ["180 ml", "Sterilised", "Premium quality ingredients"],
     notes: ["Almond", "Cardamom"],
-    photo: "/images/fw/photo-almond.jpg",
+    photo: "/images/fw/photo-almond.webp",
     c: "#f2b723", deep: "#9a5f06", soft: "#fdf0c4",
   },
   {
@@ -34,7 +34,7 @@ export const products: Product[] = [
     text: "Rose, vermicelli and basil seeds. Dessert in a bottle.",
     specs: ["180 ml", "Sterilised", "Flavour inspired blend"],
     notes: ["Rose", "Vermicelli", "Basil seeds"],
-    photo: "/images/fw/photo-falooda.jpg",
+    photo: "/images/fw/photo-falooda.webp",
     c: "#ec6f9c", deep: "#a8275a", soft: "#fde0ea",
   },
   {
@@ -45,7 +45,7 @@ export const products: Product[] = [
     text: "Smooth, nutty pistachio in every sip.",
     specs: ["180 ml", "Sterilised", "Made with quality ingredients"],
     notes: ["Pistachio"],
-    photo: "/images/fw/photo-pista.jpg",
+    photo: "/images/fw/photo-pista.webp",
     c: "#8dc95a", deep: "#3f7a1b", soft: "#e6f4d6",
   },
 ];
@@ -67,11 +67,11 @@ export const seedra = {
   text: "Fruity drinks with soft basil seeds. Four flavours, 250 ml.",
   specs: ["250 ml", "4 flavours", "With basil seeds"],
   carton: "24 × 250 ml bottles per carton",
-  photo: "/images/seedra/range.jpg",
+  photo: "/images/seedra/range.webp",
   flavours: [
-    { id: "mango", name: "Mango", line: "Sunny, sweet and golden.", photo: "/images/seedra/photo-mango.jpg", c: "#f5a623", deep: "#a15c00", soft: "#fdebc8" },
-    { id: "green-apple", name: "Green Apple", line: "Crisp, fresh and bright.", photo: "/images/seedra/photo-green-apple.jpg", c: "#7cc242", deep: "#3d7a12", soft: "#e3f3d3" },
-    { id: "grape", name: "Grape", line: "Deep, rich and juicy.", photo: "/images/seedra/photo-grape.jpg", c: "#7b3fa0", deep: "#5b2580", soft: "#ece0f4" },
-    { id: "strawberry", name: "Strawberry", line: "Sweet, pink and playful.", photo: "/images/seedra/photo-strawberry.jpg", c: "#e8526f", deep: "#a8203c", soft: "#fbdde3" },
+    { id: "mango", name: "Mango", line: "Sunny, sweet and golden.", photo: "/images/seedra/photo-mango.webp", c: "#f5a623", deep: "#a15c00", soft: "#fdebc8" },
+    { id: "green-apple", name: "Green Apple", line: "Crisp, fresh and bright.", photo: "/images/seedra/photo-green-apple.webp", c: "#7cc242", deep: "#3d7a12", soft: "#e3f3d3" },
+    { id: "grape", name: "Grape", line: "Deep, rich and juicy.", photo: "/images/seedra/photo-grape.webp", c: "#7b3fa0", deep: "#5b2580", soft: "#ece0f4" },
+    { id: "strawberry", name: "Strawberry", line: "Sweet, pink and playful.", photo: "/images/seedra/photo-strawberry.webp", c: "#e8526f", deep: "#a8203c", soft: "#fbdde3" },
   ] as SeedraFlavour[],
 };

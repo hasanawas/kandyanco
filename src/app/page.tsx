@@ -33,26 +33,22 @@ export default function Home() {
               Premium flavoured milks and basil seed drinks.
             </p>
             <div className="cta" data-r="up" data-d=".4">
-              <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
+              <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
               <Link className="btn l" href="/products/">See the products</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="w line">
-        <p data-r="up">
-          <em style={{ color: "#c98a00" }}>Almond.</em> <em style={{ color: "#d44f82" }}>Falooda.</em>{" "}
-          <em style={{ color: "#5d9a2e" }}>Pistachio.</em> <em style={{ color: "#6b2f93" }}>Seedra.</em>
-        </p>
-      </section>
-
       <section className="sec w">
-        <span className="eb" data-r="fade"><i />Kandyan Milk Collection</span>
+        <div className="mh">
+          <h2 data-split><small>Kandyan</small><Split text="Milk Collection" /></h2>
+          <div className="three" data-r="up" data-s><span>180 ml glass bottles</span><span>3 flavours</span><span>Sterilised</span></div>
+        </div>
         <div className="cards" data-r="up" data-s>
           {products.map((p) => (
             <Link key={p.id} className="card" href={`/products/#${p.id}`}>
-              <div className="im"><img src={asset(p.photo)} alt={`${p.name} bottle with ingredients`} loading="lazy" width={900} height={1230} /></div>
+              <div className="im"><img src={asset(p.photo)} alt={`${p.name} bottle with ingredients`} loading="lazy" width={720} height={984} /></div>
               <div className="tx">
                 <small style={{ color: p.deep }}>{p.tag}</small>
                 <h3>{p.name}</h3>
@@ -67,17 +63,17 @@ export default function Home() {
       <section className="w sdw" id="seedra">
         <div className="sd">
           <div className="tx">
-            <img className="sl" src={asset("/images/brand/seedra-logo.png")} alt="Seedra by Kandyan" data-r="fade" />
+            <img className="sl" src={asset("/images/brand/seedra-logo.webp")} alt="Seedra by Kandyan" data-r="fade" />
             <h2 data-split><Split text={seedra.headline} /></h2>
             <div className="three" data-r="up" data-s>{seedra.specs.map((x) => <span key={x}>{x}</span>)}</div>
-            <a className="btn yl mag" data-r="up" href={whatsappLink("Hello, I would like a wholesale price for Seedra")} target="_blank" rel="noopener">Seedra wholesale</a>
+            <a className="btn yl mag" data-r="up" href={whatsappLink("Hello, I would like a wholesale price for Seedra")} target="_blank" rel="noopener">Enquiry</a>
           </div>
           <div className="ph"><img src={asset(seedra.photo)} alt="Seedra basil seed drinks in mango, green apple, grape and strawberry" loading="lazy" /></div>
         </div>
         <div className="sfl" data-r="up" data-s>
           {seedra.flavours.map((f) => (
             <Link key={f.id} className="sf" href={`/products/#${f.id}`} style={{ "--k": f.c, "--s": f.soft, "--d": f.deep } as React.CSSProperties}>
-              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={900} height={1230} /></div>
+              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={720} height={984} /></div>
               <h3>{f.name}</h3>
             </Link>
           ))}
@@ -94,12 +90,12 @@ export default function Home() {
           </ul>
         </div>
         <div className="ph">
-          <img src={asset("/images/fw/trio.jpg")} alt="The three Kandyan flavours with almonds, rose and pistachio" data-p=".2" loading="lazy" />
+          <img src={asset("/images/fw/trio.webp")} alt="The three Kandyan flavours with almonds, rose and pistachio" data-p=".2" loading="lazy" />
         </div>
       </section>
 
       <section className="sec w ws">
-        <img src={asset("/images/fw/carton.jpg")} alt="A Kandyan master carton full of bottles" data-r="mask" loading="lazy" />
+        <img src={asset("/images/fw/carton.webp")} alt="A Kandyan master carton full of bottles" data-r="mask" loading="lazy" />
         <div>
           <span className="eb" data-r="fade"><i />For shops and distributors</span>
           <h2 data-split><Split text="Bottles per carton" /></h2>
@@ -107,7 +103,7 @@ export default function Home() {
             <div><span className="big" data-n="63">63</span><b>Milk Collection</b><small>180 ml glass bottles</small></div>
             <div className="sdn"><span className="big" data-n="24">24</span><b>Seedra</b><small>250 ml bottles</small></div>
           </div>
-          <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
+          <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
         </div>
       </section>
 
