@@ -36,7 +36,7 @@ export default function Products() {
               <p data-r="up">{p.text}</p>
               <div className="spec" data-r="up" data-s>{p.specs.map((s) => <span key={s}>{s}</span>)}</div>
               <a className="btn mag" data-r="up" href={whatsappLink(`Hello, I would like a wholesale price for ${p.name}`)} target="_blank" rel="noopener">
-                Wholesale enquiry
+                Enquiry
               </a>
             </div>
           </article>
@@ -72,7 +72,7 @@ export default function Products() {
           <span className="eb" data-r="fade"><i />Wholesale</span>
           <h2 data-split><Split text="Stock strong." /></h2>
           <ul data-r="up" data-s>{carton.map((c) => <li key={c}>{c}</li>)}</ul>
-          <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
+          <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
         </div>
       </section>
     </>

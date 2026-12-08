@@ -10,7 +10,7 @@ export function Footer() {
         <div className="fc">
           <div>
             <h2 data-split><Split text="Stock Kandyan in your store." /></h2>
-            <a className="btn yl mag" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
+            <a className="btn yl mag" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
           </div>
           <div className="tl" data-r="up" data-s>
             {site.phones.map((p) => (
