@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { products, seedra, quality } from "@/lib/products";
-import { clients } from "@/lib/clients";
+import { Stockists } from "@/components/Stockists";
 import { asset } from "@/lib/image-loader";
 import { Split } from "@/components/Split";
 import { HeroCards, type HeroCard } from "@/components/HeroCards";
@@ -104,13 +104,7 @@ export default function Home() {
       <section className="w sec cl" aria-labelledby="cl-h">
         <span className="eb" data-r="fade"><i />Our stockists</span>
         <h2 id="cl-h" data-split><Split text="Find us at" /></h2>
-        <ul className="cll" data-r="up" data-s>
-          {clients.map((c) => (
-            <li key={c.name}>
-              <img src={asset(c.logo)} alt={c.name} loading="lazy" />
-            </li>
-          ))}
-        </ul>
+        <Stockists />
         <p data-r="up">And many more stores.</p>
       </section>
     </>
