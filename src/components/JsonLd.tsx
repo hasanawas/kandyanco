@@ -17,7 +17,7 @@ export function organizationLd() {
     name: site.legalName,
     alternateName: "Kandyan",
     url: site.url,
-    logo: `${site.url}/images/brand/kandyan-logo.png`,
+    logo: `${site.url}/images/brand/kandyan-logo.webp`,
     address: { "@type": "PostalAddress", addressCountry: site.countryCode },
     contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "sales", areaServed: "LK" })),
     brand: [{ "@type": "Brand", name: "Kandyan Milk Collection" }, { "@type": "Brand", name: "Seedra by Kandyan" }],

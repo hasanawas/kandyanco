@@ -3,6 +3,6 @@
 export type Client = { name: string; logo: string; url?: string };
 
 export const clients: Client[] = [
-  { name: "Odera Hyper Market", logo: "/images/clients/odera.png" },
-  { name: "The Good Farmer", logo: "/images/clients/the-good-farmer.png" },
+  { name: "Odera Hyper Market", logo: "/images/clients/odera.webp" },
+  { name: "The Good Farmer", logo: "/images/clients/the-good-farmer.webp" },
 ];

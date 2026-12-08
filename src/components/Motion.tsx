@@ -52,7 +52,7 @@ export function Motion() {
         gsap.from(kids, {
           ...(V[el.dataset.r || "up"] || V.up),
           duration: el.dataset.r === "mask" ? 1.4 : 1.2, ease: E, stagger: 0.09,
-          delay: now ? 0.5 + Number(el.dataset.d || 0) : 0,
+          delay: now ? 0.3 + Number(el.dataset.d || 0) : 0,
           scrollTrigger: now ? undefined : { trigger: el, start: "top 88%" },
           onStart() { this.targets().forEach((t: HTMLElement) => (t.style.transition = "none")); },
           onComplete() { this.targets().forEach((t: HTMLElement) => (t.style.transition = "")); },
@@ -61,7 +61,7 @@ export function Motion() {
       document.querySelectorAll<HTMLElement>("[data-split]").forEach((h) => {
         const now = h.closest("[data-now]");
         gsap.from(h.querySelectorAll(".sw>span"), { yPercent: 115, duration: 1.2, ease: E, stagger: 0.06,
-          delay: now ? 0.45 : 0, scrollTrigger: now ? undefined : { trigger: h, start: "top 88%" } });
+          delay: now ? 0.25 : 0, scrollTrigger: now ? undefined : { trigger: h, start: "top 88%" } });
       });
       document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => {
         const k = Number(el.dataset.p);
@@ -91,7 +91,7 @@ export function Motion() {
 
   return (
     <div id="pt" ref={pt} aria-hidden="true">
-      <img src={asset("/images/brand/kandyan-logo.png")} alt="" width={900} height={344} />
+      <img src={asset("/images/brand/kandyan-logo.webp")} alt="" width={900} height={344} />
     </div>
   );
 }

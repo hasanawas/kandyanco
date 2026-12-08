@@ -27,7 +27,7 @@ export default function Products() {
         {products.map((p) => (
           <article key={p.id} className="pr" id={p.id} style={{ "--k": p.c, "--s": p.soft, "--d": p.deep } as React.CSSProperties}>
             <div className="pim" data-r="mask">
-              <img src={asset(p.photo)} alt={`${p.name} bottle with ${p.notes.join(", ").toLowerCase()}`} loading="lazy" width={900} height={1230} />
+              <img src={asset(p.photo)} alt={`${p.name} bottle with ${p.notes.join(", ").toLowerCase()}`} loading="lazy" width={720} height={984} />
             </div>
             <div>
               <span className="tag" data-r="fade">{p.tag}</span>
@@ -46,7 +46,7 @@ export default function Products() {
       <section className="w sec sdw" id="seedra">
         <div className="sd">
           <div className="tx">
-            <img className="sl" src={asset("/images/brand/seedra-logo.png")} alt="Seedra by Kandyan" data-r="fade" />
+            <img className="sl" src={asset("/images/brand/seedra-logo.webp")} alt="Seedra by Kandyan" data-r="fade" />
             <h2 data-split><Split text={seedra.headline} /></h2>
             <div className="ty" data-r="up">{seedra.type}</div>
             <p data-r="up">{seedra.text}</p>
@@ -57,7 +57,7 @@ export default function Products() {
         <div className="sfl" data-r="up" data-s>
           {seedra.flavours.map((f) => (
             <article key={f.id} id={f.id} className="sf" style={{ "--k": f.c, "--s": f.soft, "--d": f.deep } as React.CSSProperties}>
-              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={900} height={1230} /></div>
+              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={720} height={984} /></div>
               <h3>{f.name}</h3>
               <p>{f.line}</p>
               <a className="btn" href={whatsappLink(`Hello, I would like a wholesale price for Seedra ${f.name}`)} target="_blank" rel="noopener">Enquire</a>
@@ -67,7 +67,7 @@ export default function Products() {
       </section>
 
       <section className="w sec ws" id="wholesale">
-        <img src={asset("/images/fw/carrier.jpg")} alt="Kandyan carrier with all three flavours" data-r="mask" loading="lazy" />
+        <img src={asset("/images/fw/carrier.webp")} alt="Kandyan carrier with all three flavours" data-r="mask" loading="lazy" />
         <div>
           <span className="eb" data-r="fade"><i />Wholesale</span>
           <h2 data-split><Split text="Stock strong." /></h2>

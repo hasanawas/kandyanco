@@ -48,7 +48,8 @@ export function HeroCards({ cards }: { cards: HeroCard[] }) {
             <Link key={p.id} href={`/products/#${p.id}`} className="k" aria-hidden={d !== 0} tabIndex={d === 0 ? 0 : -1} draggable={false}
               onClick={(e) => { if (moved.current) { e.preventDefault(); moved.current = false; return; } if (d !== 0) { e.preventDefault(); user(i); } }}
               style={{ transform: `translateX(-50%) translateX(${d * 42}%) translateY(${ad * 14}px) rotate(${d * 9}deg) scale(${1 - ad * 0.07})`, zIndex: 10 - ad, opacity: ad > 2 ? 0 : 1 }}>
-              <img src={asset(p.photo)} alt={p.name} width={900} height={1230} draggable={false} />
+              <img src={asset(p.photo)} alt={p.name} width={720} height={984} draggable={false} decoding="async"
+                loading={i === 0 || i === 1 || i === n - 1 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} />
             </Link>
           );
         })}
