@@ -174,3 +174,10 @@ a.sf:hover{transform:translateY(-8px)}
 .cl.sec{padding-block:clamp(50px,7vw,90px)}
 .cl>p{color:var(--mu)}
 @media(max-width:560px){.cll{gap:12px}.cll li{flex:1 1 calc(50% - 6px);height:120px;padding:16px 18px;border-radius:22px}}
+/* wholesale: two carton numbers */
+.ws h2{margin-bottom:22px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.nums>div{background:#fff;border-radius:28px;padding:22px 24px 24px;display:flex;flex-direction:column;box-shadow:0 1px 0 #3d241012}
+.nums .big{display:block;font-size:clamp(64px,7vw,104px);margin-bottom:8px}
+.nums .sdn .big{color:#5d9a2e}
+.nums b{font-size:19px}.nums small{color:var(--mu);font-size:15px}

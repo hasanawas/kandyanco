@@ -114,9 +114,12 @@ export default function Home() {
         <img src={asset("/images/fw/carton.jpg")} alt="A Kandyan master carton full of bottles" data-r="mask" loading="lazy" />
         <div>
           <span className="eb" data-r="fade"><i />For shops and distributors</span>
-          <div className="big"><span data-n="63">63</span></div>
-          <h2 data-split><Split text="Bottles in every master carton" /></h2>
-          <ul data-r="up" data-s>{carton.map((c) => <li key={c}>{c}</li>)}</ul>
+          <h2 data-split><Split text="Bottles per carton" /></h2>
+          <div className="nums" data-r="up" data-s>
+            <div><span className="big" data-n="63">63</span><b>Milk Collection</b><small>180 ml glass bottles</small></div>
+            <div className="sdn"><span className="big" data-n="24">24</span><b>Seedra</b><small>250 ml bottles</small></div>
+          </div>
+          <ul data-r="up" data-s>{carton.slice(2).map((c) => <li key={c}>{c}</li>)}</ul>
           <Link className="btn mag" href="/products/#wholesale">Wholesale details</Link>
         </div>
       </section>
