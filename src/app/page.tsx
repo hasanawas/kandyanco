@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { products, about, carton, seedra } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
+import { clients } from "@/lib/clients";
 import { asset } from "@/lib/image-loader";
 import { Split } from "@/components/Split";
 import { HeroCards, type HeroCard } from "@/components/HeroCards";
@@ -29,7 +30,7 @@ export default function Home() {
             <span className="eb" data-r="fade"><i />Made in Sri Lanka</span>
             <h1 data-split><Split text="Kandyan" /> <em><Split text="Milk Collection" /></em> <Split text="& Seedra" /></h1>
             <p data-r="up" data-d=".3">
-              Rich flavoured milks in glass bottles, and Seedra, our fruity basil seed drink. Two ranges, one Kandyan.
+              Flavoured milks and fruity basil seed drinks.
             </p>
             <div className="cta" data-r="up" data-d=".4">
               <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Order on WhatsApp</a>
@@ -41,9 +42,8 @@ export default function Home() {
 
       <section className="w line">
         <p data-r="up">
-          Creamy <em style={{ color: "#c98a00" }}>almond</em>, <em style={{ color: "#d44f82" }}>falooda</em> and{" "}
-          <em style={{ color: "#5d9a2e" }}>pistachio</em> milks, and fruity <em style={{ color: "#6b2f93" }}>Seedra</em> basil seed
-          drinks. Made in Sri Lanka.
+          <em style={{ color: "#c98a00" }}>Almond.</em> <em style={{ color: "#d44f82" }}>Falooda.</em>{" "}
+          <em style={{ color: "#5d9a2e" }}>Pistachio.</em> <em style={{ color: "#6b2f93" }}>Seedra.</em>
         </p>
       </section>
 
@@ -56,7 +56,6 @@ export default function Home() {
               <div className="tx">
                 <small style={{ color: p.deep }}>{p.tag}</small>
                 <h3>{p.name}</h3>
-                <p>{p.type}</p>
                 <span className="go">View product</span>
               </div>
             </Link>
@@ -87,9 +86,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="w sec cl" aria-labelledby="cl-h">
+        <span className="eb" data-r="fade"><i />Our stockists</span>
+        <h2 id="cl-h" data-split><Split text="Find us at" /></h2>
+        <ul className="cll" data-r="up" data-s>
+          {clients.map((c) => (
+            <li key={c.name}>
+              <img src={asset(c.logo)} alt={c.name} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+        <p data-r="up">And many more stores.</p>
+      </section>
+
       <section className="band">
         <div className="tx">
-          <h2 data-split><Split text="Pure natural goodness in every sip" /></h2>
+          <h2 data-split><Split text="Pure goodness in every sip" /></h2>
           <p data-r="up">{about}</p>
           <div className="three" data-r="up" data-s><span>Fresh</span><span>Tasty</span><span>Premium</span></div>
         </div>

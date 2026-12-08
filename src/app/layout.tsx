@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { WaFab } from "@/components/WaFab";
 import { Motion } from "@/components/Motion";
 import { JsonLd, organizationLd } from "@/components/JsonLd";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WaFab />
         <JsonLd data={organizationLd()} />
       </body>
     </html>

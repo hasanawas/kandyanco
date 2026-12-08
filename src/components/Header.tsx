@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, whatsappLink } from "@/lib/site";
+import { nav, site, whatsappLink } from "@/lib/site";
+import { IconPhone, IconWhatsApp, IconInstagram, IconFacebook } from "./Icons";
 import { asset } from "@/lib/image-loader";
 
 export function Header() {
@@ -27,6 +28,17 @@ export function Header() {
   return (
     <>
       <header className={scrolled ? "s" : ""}>
+        <div className="tb">
+          <div className="w">
+            <a href={`tel:${site.phones[0].tel}`}><IconPhone />{site.phones[0].display}</a>
+            <a className="dk" href={`tel:${site.phones[1].tel}`}>{site.phones[1].display}</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener"><IconWhatsApp />WhatsApp</a>
+            <span className="so">
+              <a href={site.instagram.url} target="_blank" rel="noopener" aria-label="Instagram"><IconInstagram /></a>
+              {site.facebook && <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><IconFacebook /></a>}
+            </span>
+          </div>
+        </div>
         <div className="w">
           <nav aria-label="Main">
             <Link href="/" aria-label="Kandyan home">
