@@ -99,14 +99,33 @@ footer .bt{margin-top:50px;padding-top:22px;border-top:1px solid #fff8ec26;displ
 .hero h1{font-size:clamp(44px,5vw,74px)}
 .hero .w{grid-template-columns:1fr 1.1fr}
 .f4{position:relative;height:min(68svh,580px)}
-.f4 img{position:absolute;top:40px;left:50%;width:min(42%,250px);aspect-ratio:900/1230;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 30px 60px -24px #3d241066;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.f4 img:nth-child(1){transform:translateX(-50%) translateX(-86%) translateY(40px) rotate(-11deg)}.f4 img:nth-child(2){transform:translateX(-50%) translateX(86%) translateY(40px) rotate(11deg)}
-.f4 img:nth-child(3){transform:translateX(-50%) translateX(-38%) rotate(-5deg)}.f4 img:nth-child(4){transform:translateX(-50%) translateX(38%) rotate(5deg)}
-.f4:hover img:nth-child(1){transform:translateX(-50%) translateX(-104%) translateY(30px) rotate(-15deg)}.f4:hover img:nth-child(2){transform:translateX(-50%) translateX(104%) translateY(30px) rotate(15deg)}
-.f4:hover img:nth-child(3){transform:translateX(-50%) translateX(-44%) translateY(-8px) rotate(-6deg)}.f4:hover img:nth-child(4){transform:translateX(-50%) translateX(44%) translateY(-8px) rotate(6deg)}
+.f4r{position:absolute;inset:0}
+.fc{position:absolute;top:40px;left:50%;width:min(42%,250px);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.fc img{width:100%;aspect-ratio:900/1230;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 30px 60px -24px #3d241066}
+.fc span,.dots{display:none}.fc:nth-child(n+5){display:none}
+.fc:nth-child(1){z-index:2;transform:translateX(-50%) translateX(-38%) rotate(-5deg)}.fc:nth-child(2){z-index:2;transform:translateX(-50%) translateX(38%) rotate(5deg)}
+.fc:nth-child(3){transform:translateX(-50%) translateX(-86%) translateY(40px) rotate(-11deg)}.fc:nth-child(4){transform:translateX(-50%) translateX(86%) translateY(40px) rotate(11deg)}
+.f4:hover .fc:nth-child(1){transform:translateX(-50%) translateX(-44%) translateY(-8px) rotate(-6deg)}.f4:hover .fc:nth-child(2){transform:translateX(-50%) translateX(44%) translateY(-8px) rotate(6deg)}
+.f4:hover .fc:nth-child(3){transform:translateX(-50%) translateX(-100%) translateY(30px) rotate(-14deg)}.f4:hover .fc:nth-child(4){transform:translateX(-50%) translateX(100%) translateY(30px) rotate(14deg)}
 .f4 .lb{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:26px}
 .gl{font-weight:600;font-size:15px;color:var(--mu);display:inline-flex;align-items:center;gap:8px}.gl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-@media(max-width:880px){.hero .w{grid-template-columns:1fr}.f4{height:330px;margin-top:20px}.f4 img{width:31%;top:10px;border-width:4px;border-radius:16px}.f4 .lb{bottom:0}}
+/* phones: photos first, swipeable row of every flavour */
+@media(max-width:880px){
+ .hero{min-height:0;padding:92px 0 36px}.hero .w{grid-template-columns:1fr;gap:26px}
+ .f4{order:-1;height:auto;margin-inline:calc(-1*max(5vw,18px))}
+ .f4r{position:static;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 18vw 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .f4r::-webkit-scrollbar{display:none}
+ .fc,.fc:nth-child(n){position:relative;top:auto;left:auto;display:block;flex:0 0 64vw;max-width:320px;transform:none!important;scroll-snap-align:center;z-index:auto}
+ .fc img{border-width:5px;border-radius:22px;box-shadow:0 22px 40px -22px #3d241077}
+ .fc span{display:flex;flex-direction:column;align-items:center;margin-top:12px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+ .fc span small{font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--c);filter:brightness(.8)}
+ .dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+ .dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#3d241030;transition:width .4s,background .4s}
+ .dots button.on{width:24px;background:var(--ink)}
+ .f4 .lb{display:none}
+ .hero h1{font-size:clamp(38px,11vw,56px)}.hero p{font-size:17px;margin:16px 0 24px}
+ .hero .cta .btn{flex:1 1 auto;justify-content:center}
+}
 /* one-line flavour sentence */
 .line{padding-top:clamp(40px,6vw,70px)}.line p{font-size:clamp(28px,3.4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.2;max-width:24ch}.line em{font-style:normal}
 .btn.yl{background:var(--y);color:var(--ink);margin-bottom:14px}.btn.yl:hover{background:#ffc93d}

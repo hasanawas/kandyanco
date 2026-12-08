@@ -3,13 +3,20 @@ import { products, about, carton, seedra } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 import { asset } from "@/lib/image-loader";
 import { Split } from "@/components/Split";
+import { HeroCards, type HeroCard } from "@/components/HeroCards";
 
-// Hero fan, back to front: two outer cards, then two inner cards. Two from each range.
-const fan = [
-  { id: "falooda", name: "Royal Falooda", photo: products[1].photo },
-  { id: "strawberry", name: "Seedra Strawberry", photo: seedra.flavours[3].photo },
-  { id: "almond", name: "Golden Almond", photo: products[0].photo },
-  { id: "mango", name: "Seedra Mango", photo: seedra.flavours[0].photo },
+// Hero cards, in swipe order on phones. The first four form the fan on larger screens.
+// On phones every card shows in a swipeable row.
+const m = (id: string) => products.find((p) => p.id === id)!;
+const sd = (id: string) => seedra.flavours.find((f) => f.id === id)!;
+const cards: HeroCard[] = [
+  { id: "almond", name: "Golden Almond", range: "Milk Collection", photo: m("almond").photo, c: m("almond").c },
+  { id: "mango", name: "Seedra Mango", range: "Seedra", photo: sd("mango").photo, c: sd("mango").c },
+  { id: "falooda", name: "Royal Falooda", range: "Milk Collection", photo: m("falooda").photo, c: m("falooda").c },
+  { id: "strawberry", name: "Seedra Strawberry", range: "Seedra", photo: sd("strawberry").photo, c: sd("strawberry").c },
+  { id: "pista", name: "Velvet Pistachio", range: "Milk Collection", photo: m("pista").photo, c: m("pista").c },
+  { id: "green-apple", name: "Seedra Green Apple", range: "Seedra", photo: sd("green-apple").photo, c: sd("green-apple").c },
+  { id: "grape", name: "Seedra Grape", range: "Seedra", photo: sd("grape").photo, c: sd("grape").c },
 ];
 
 export default function Home() {
@@ -28,15 +35,7 @@ export default function Home() {
               <Link className="btn l" href="/products/">See the products</Link>
             </div>
           </div>
-          <div className="f4" data-r="scale" data-d=".2">
-            {fan.map((p) => (
-              <img key={p.id} src={asset(p.photo)} alt={p.name} width={900} height={1230} />
-            ))}
-            <div className="lb">
-              <span className="gl" style={{ "--c": "#f2b723" } as React.CSSProperties}><i />Milk Collection</span>
-              <span className="gl" style={{ "--c": "#7cc242" } as React.CSSProperties}><i />Seedra</span>
-            </div>
-          </div>
+          <HeroCards cards={cards} />
         </div>
       </section>
 
