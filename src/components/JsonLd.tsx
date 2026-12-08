@@ -1,4 +1,3 @@
-import type { Product } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export function JsonLd({ data }: { data: object }) {
@@ -19,32 +18,9 @@ export function organizationLd() {
     alternateName: "Kandyan",
     url: site.url,
     logo: `${site.url}/images/brand/kandyan-logo.png`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.address.locality,
-      addressCountry: site.address.countryCode,
-    },
-    contactPoint: site.phones.map((p) => ({
-      "@type": "ContactPoint",
-      telephone: p.tel,
-      contactType: "sales",
-      areaServed: "LK",
-    })),
-    sameAs: [site.social.instagram.url, site.social.facebook.url].filter(Boolean),
-  };
-}
-
-export function productLd(p: Product) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `Kandyan ${p.name}`,
-    alternateName: p.local,
-    description: p.description,
-    image: `${site.url}${p.photo}`,
-    brand: { "@type": "Brand", name: "Kandyan" },
-    manufacturer: { "@type": "Organization", name: site.legalName },
-    size: site.bottleSize,
-    url: `${site.url}/products/${p.slug}`,
+    address: { "@type": "PostalAddress", addressLocality: site.locality, addressCountry: site.countryCode },
+    contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "sales", areaServed: "LK" })),
+    brand: [{ "@type": "Brand", name: "Kandyan Milk Collection" }, { "@type": "Brand", name: "Seedra by Kandyan" }],
+    sameAs: [site.instagram.url, site.facebook].filter(Boolean),
   };
 }

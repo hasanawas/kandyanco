@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { CartProvider } from "@/components/cart/CartProvider";
-import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { JsonLd, organizationLd } from "@/components/JsonLd";
 
 const fraunces = Fraunces({
@@ -20,7 +17,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Kandyan Milk Collection | Authentic Sri Lankan Crafted Milk Drinks",
+    default: "Kandyan & Co | Kandyan Milk Collection and Seedra",
     template: "%s | Kandyan",
   },
   description: site.description,
@@ -31,16 +28,16 @@ export const metadata: Metadata = {
     "falooda drink",
     "pistachio milk",
     "flavoured milk Sri Lanka",
+    "Seedra by Kandyan",
     "Mawanella",
-    "wholesale milk drinks",
   ],
   openGraph: {
     type: "website",
     siteName: "Kandyan",
     locale: "en_LK",
     url: "/",
-    title: "Kandyan Milk Collection",
-    description: "Authentic Sri Lankan crafted milk drinks. Fresh, tasty, premium.",
+    title: "Kandyan & Co",
+    description: site.description,
     images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Kandyan Golden Almond, Royal Falooda and Velvet Pistachio bottles" }],
   },
   twitter: { card: "summary_large_image" },
@@ -58,13 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-cocoa focus:px-5 focus:py-3 focus:text-milk">
           Skip to content
         </a>
-        <CartProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <WhatsAppFab />
-        </CartProvider>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <JsonLd data={organizationLd()} />
       </body>
     </html>

@@ -1,112 +1,117 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
-import { FlavourShowcase } from "@/components/home/FlavourShowcase";
-import { CtaBand, QualityPillars, TrioPhoto, WholesaleBand } from "@/components/sections";
+import { flavours } from "@/lib/products";
+import { ArrowIcon, Flourish } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { ArrowIcon } from "@/components/icons";
-import { products } from "@/lib/products";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <FlavourShowcase />
-
-      {/* Collection story */}
-      <section className="py-24 sm:py-32">
-        <div className="wrap grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <TrioPhoto className="mx-auto max-w-[520px]" />
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="eyebrow text-gilt">The collection</p>
-            <h2 className="display mt-4 text-[clamp(36px,4.8vw,64px)]">
-              Natural goodness and smooth flavour, <em className="text-gilt">in every bottle.</em>
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-cocoa/75">
-              Inspired by nature&apos;s richness, our milk drinks blend wholesome ingredients with smooth, refreshing flavour.
-              From pistachio to badam and falooda, every sip delivers pure natural goodness.
+      <section className="bg-milk px-3 pt-[84px] pb-3 sm:px-4 sm:pb-4">
+        <div className="grid gap-3 sm:gap-4 md:h-[calc(100dvh-100px)] md:min-h-[620px] md:grid-cols-2">
+          {/* 01: the original */}
+          <Link
+            href="/milk"
+            className="group relative flex min-h-[560px] flex-col overflow-hidden rounded-[28px] bg-milk-2 p-7 text-cocoa sm:p-10"
+          >
+            <p className="label rise flex items-center gap-3 text-cocoa/60">
+              <span className="text-gilt">01</span> The original
             </p>
-            <ul className="mt-9 divide-y divide-cocoa/10 border-y border-cocoa/10">
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="group flex items-center gap-5 py-5">
-                    <span className="size-4 rounded-full" style={{ background: p.color.base }} />
-                    <span className="display flex-1 text-2xl sm:text-3xl">{p.name}</span>
-                    <span className="text-sm font-semibold text-cocoa/50">{p.local}</span>
-                    <ArrowIcon className="size-5 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
 
-      {/* Quality */}
-      <section className="bg-milk-2 py-24 sm:py-32">
-        <div className="wrap">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal>
-              <p className="eyebrow text-gilt">Quality &amp; standards</p>
-              <h2 className="display mt-4 max-w-2xl text-[clamp(36px,4.8vw,64px)]">Made with care, from Mawanella.</h2>
-            </Reveal>
-            <Link href="/quality" className="btn btn-ghost self-start md:self-auto">
-              Our standards <ArrowIcon className="size-4" />
-            </Link>
-          </div>
-          <div className="mt-14">
-            <QualityPillars compact />
-          </div>
-        </div>
-      </section>
-
-      <WholesaleBand />
-
-      {/* Distribution + family */}
-      <section className="py-24 sm:py-32">
-        <div className="wrap grid gap-6 lg:grid-cols-2">
-          <Reveal className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[32px] bg-cocoa p-10 text-milk">
-            <svg viewBox="0 0 200 200" className="absolute -top-10 -right-10 w-[340px] text-milk/10" aria-hidden="true">
-              <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeDasharray="2 6" />
-              <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" strokeDasharray="2 6" />
-              <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" strokeDasharray="2 6" />
-              <circle cx="100" cy="100" r="5" fill="currentColor" />
-            </svg>
-            <p className="eyebrow text-gilt-soft">Island-wide distribution</p>
-            <h2 className="display mt-4 text-[clamp(34px,4vw,54px)]">From Mawanella to your shelves.</h2>
-            <p className="mt-4 max-w-md text-milk/75">
-              Powered by Kandyan &amp; Co logistics, our drinks travel across Sri Lanka with reliable transport and secure handling.
-            </p>
-            <Link href="/wholesale#distribution" className="mt-8 inline-flex items-center gap-2 font-bold text-gilt-soft hover:underline">
-              How distribution works <ArrowIcon className="size-4" />
-            </Link>
-          </Reveal>
-
-          <Reveal delay={120} className="flex min-h-[420px] flex-col justify-between rounded-[32px] bg-white p-10">
-            <div>
-              <p className="eyebrow text-gilt">The Kandyan &amp; Co family</p>
-              <h2 className="display mt-4 text-[clamp(34px,4vw,54px)]">Two brands, one standard.</h2>
-            </div>
-            <div className="mt-8 grid grid-cols-2 gap-6">
-              <div className="relative aspect-[3/2]">
-                <Image src="/images/brand/kandyan-logo.png" alt="Kandyan" fill sizes="240px" className="object-contain" />
-              </div>
-              <div className="relative aspect-[3/2]">
-                <Image src="/images/brand/seedra-logo.png" alt="Seedra by Kandyan" fill sizes="240px" className="object-contain" />
+            <div className="relative flex flex-1 items-end justify-center py-6">
+              <div className="absolute bottom-[12%] h-[38%] w-[70%] rounded-[50%] bg-cream/80 blur-2xl" />
+              <div className="relative flex h-full max-h-[420px] items-end justify-center">
+                {flavours.map((f, i) => (
+                  <div
+                    key={f.slug}
+                    className="rise relative h-full transition-transform duration-700 ease-[var(--ease-pour)] group-hover:-translate-y-2"
+                    style={
+                      {
+                        "--d": `${150 + i * 120}ms`,
+                        zIndex: i === 1 ? 2 : 1,
+                        marginInline: i === 1 ? "-4%" : 0,
+                        height: i === 1 ? "100%" : "88%",
+                      } as React.CSSProperties
+                    }
+                  >
+                    <Image
+                      src={f.bottle}
+                      alt={`Kandyan ${f.name}`}
+                      width={330}
+                      height={1000}
+                      priority
+                      className="h-full w-auto drop-shadow-[0_24px_30px_rgb(59_39_20/0.22)]"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
-            <Link href="/about#family" className="mt-8 inline-flex items-center gap-2 font-bold hover:underline">
-              Meet the family <ArrowIcon className="size-4" />
-            </Link>
-          </Reveal>
+
+            <div className="rise flex items-end justify-between gap-6" style={{ "--d": "400ms" } as React.CSSProperties}>
+              <div>
+                <h2 className="display text-[clamp(38px,4.4vw,64px)] font-light">
+                  Kandyan
+                  <br />
+                  <em className="font-normal">Milk Collection</em>
+                </h2>
+                <p className="mt-3 text-cocoa/65">Golden Almond · Royal Falooda · Velvet Pistachio</p>
+              </div>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-cocoa/25 transition-colors duration-300 group-hover:bg-cocoa group-hover:text-milk">
+                <ArrowIcon className="size-5" />
+              </span>
+            </div>
+          </Link>
+
+          {/* 02: the newest */}
+          <Link
+            href="/seedra"
+            className="group relative flex min-h-[560px] flex-col overflow-hidden rounded-[28px] bg-cocoa-2 p-7 text-milk sm:p-10"
+          >
+            <p className="label rise flex items-center gap-3 text-milk/60" style={{ "--d": "120ms" } as React.CSSProperties}>
+              <span className="text-gilt-soft">02</span> The newest
+            </p>
+
+            <div className="relative flex flex-1 items-center justify-center py-6">
+              <div className="absolute size-[70%] max-w-[460px] rounded-full bg-gilt/10 blur-3xl" />
+              <Image
+                src="/images/brand/seedra-logo.png"
+                alt="Seedra by Kandyan"
+                width={700}
+                height={402}
+                priority
+                className="rise relative w-[78%] max-w-[440px] transition-transform duration-700 ease-[var(--ease-pour)] group-hover:scale-[1.03]"
+                style={{ "--d": "300ms" } as React.CSSProperties}
+              />
+            </div>
+
+            <div className="rise flex items-end justify-between gap-6" style={{ "--d": "500ms" } as React.CSSProperties}>
+              <div>
+                <h2 className="display text-[clamp(38px,4.4vw,64px)] font-light">
+                  Seedra
+                  <br />
+                  <em className="font-normal">by Kandyan</em>
+                </h2>
+                <p className="mt-3 text-milk/65">New from the Kandyan family</p>
+              </div>
+              <span className="grid size-14 shrink-0 place-items-center rounded-full border border-milk/30 transition-colors duration-300 group-hover:bg-milk group-hover:text-cocoa">
+                <ArrowIcon className="size-5" />
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
-      <CtaBand />
+      <section className="bg-milk py-28 text-center sm:py-36">
+        <Reveal className="wrap">
+          <Flourish className="mx-auto w-28 text-gilt" />
+          <p className="display mx-auto mt-10 max-w-3xl text-[clamp(32px,4.2vw,58px)] font-light">
+            One family, two stories.
+            <br />
+            <em className="text-cocoa-2">Made in Mawanella, Sri Lanka.</em>
+          </p>
+          <p className="label mt-10 text-cocoa/50">Fresh · Tasty · Premium</p>
+        </Reveal>
+      </section>
     </>
   );
 }

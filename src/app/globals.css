@@ -57,6 +57,12 @@
     letter-spacing: -0.02em;
     line-height: 0.98;
   }
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
   .eyebrow {
     font-size: 12px;
     font-weight: 700;
@@ -87,6 +93,13 @@
   .btn-ink:hover {
     background: #2a1b0c;
   }
+  .btn-light {
+    background: var(--color-milk);
+    color: var(--color-cocoa);
+  }
+  .btn-light:hover {
+    background: white;
+  }
   .btn-ghost {
     border: 1.5px solid rgb(59 39 20 / 0.35);
     color: var(--color-cocoa);
@@ -94,13 +107,6 @@
   .btn-ghost:hover {
     border-color: var(--color-cocoa);
     background: rgb(255 255 255 / 0.5);
-  }
-  .btn-wa {
-    background: #1f9d55;
-    color: white;
-  }
-  .btn-wa:hover {
-    background: #17834a;
   }
   /* Paper grain, kept tiny and inline so it costs no request. */
   .grain {
@@ -121,8 +127,8 @@
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s var(--ease-pour), transform 0.9s var(--ease-pour);
+  transform: translateY(24px);
+  transition: opacity 1s var(--ease-pour), transform 1s var(--ease-pour);
   transition-delay: var(--d, 0ms);
 }
 .reveal.is-in {
@@ -130,38 +136,19 @@
   transform: none;
 }
 
-@keyframes fadeUp {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 38s linear infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--r, 0deg));
-  }
-  50% {
-    transform: translateY(-10px) rotate(var(--r, 0deg));
-  }
-}
-.float {
-  animation: float 6s ease-in-out infinite;
-  animation-delay: var(--fd, 0s);
+.rise {
+  animation: rise 1.2s var(--ease-pour) both;
+  animation-delay: var(--d, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,8 +160,7 @@
     transform: none;
     transition: none;
   }
-  .marquee,
-  .float {
+  .rise {
     animation: none;
   }
 }
