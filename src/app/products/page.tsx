@@ -52,7 +52,7 @@ export default function Products() {
             <p data-r="up">{seedra.text}</p>
             <div className="three" data-r="up" data-s>{[...seedra.specs, seedra.carton].map((x) => <span key={x}>{x}</span>)}</div>
           </div>
-          <div className="ph"><img src={asset(seedra.photo)} alt="Seedra basil seed drinks in mango, green apple, grape and strawberry" data-p=".12" loading="lazy" /></div>
+          <div className="ph"><img src={asset(seedra.photo)} alt="Seedra basil seed drinks in mango, green apple, grape and strawberry" loading="lazy" /></div>
         </div>
         <div className="sfl" data-r="up" data-s>
           {seedra.flavours.map((f) => (
