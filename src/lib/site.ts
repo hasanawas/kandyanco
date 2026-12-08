@@ -6,7 +6,7 @@ export const site = {
   // Public address of the site, used for SEO links. Set NEXT_PUBLIC_SITE_URL when hosting elsewhere.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kandyanco.com",
   description:
-    "Kandyan Milk Collection: Golden Almond, Royal Falooda and Velvet Pistachio flavoured milk drinks in 180 ml glass bottles. Made in Sri Lanka by Kandyan & Co.",
+    "Kandyan Milk Collection (Golden Almond, Royal Falooda, Velvet Pistachio) and Seedra basil seed drinks (Mango, Green Apple, Grape, Strawberry). Made in Sri Lanka by Kandyan & Co.",
   country: "Sri Lanka",
   countryCode: "LK",
   phones: [
