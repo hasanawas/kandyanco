@@ -26,7 +26,6 @@ export default function Home() {
       <section className="hero">
         <div className="w">
           <div className="htx">
-            <span className="eb"><i />Made in Sri Lanka</span>
             <h1>Kandyan <em>Milk Collection</em> & Seedra</h1>
             <p>
               Premium flavoured milks and basil seed drinks.
