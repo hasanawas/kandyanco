@@ -22,16 +22,17 @@ const cards: HeroCard[] = [
 export default function Home() {
   return (
     <>
-      <section className="hero" data-now>
+      <link rel="preload" as="image" href={asset(cards[0].photo)} fetchPriority="high" />
+      <section className="hero">
         <div className="w">
           <HeroCards cards={cards} />
           <div className="htx">
-            <span className="eb" data-r="fade"><i />Made in Sri Lanka</span>
-            <h1 data-split><Split text="Kandyan" /> <em><Split text="Milk Collection" /></em> <Split text="& Seedra" /></h1>
-            <p data-r="up" data-d=".3">
+            <span className="eb"><i />Made in Sri Lanka</span>
+            <h1>Kandyan <em>Milk Collection</em> & Seedra</h1>
+            <p>
               Premium flavoured milks and basil seed drinks.
             </p>
-            <div className="cta" data-r="up" data-d=".4">
+            <div className="cta">
               <Link className="btn" href="/products/">See the products</Link>
             </div>
           </div>
