@@ -32,9 +32,6 @@ export default function Home() {
             <p>
               Premium flavoured milks and basil seed drinks.
             </p>
-            <div className="cta">
-              <Link className="btn" href="/products/">See the products</Link>
-            </div>
           </div>
         </div>
       </section>
