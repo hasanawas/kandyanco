@@ -223,3 +223,14 @@ footer .cr a{display:inline-flex;gap:6px;align-items:center}footer .cr a:hover{c
 #menu .mf{margin-top:auto}
 #menu nav{align-items:stretch;justify-content:flex-start}
 @media(max-width:560px){.mh .three span{font-size:13px;padding:6px 12px}.mh{margin-bottom:24px;padding-bottom:20px}}
+/* phone header: menu left, logo centred; drawer opens from the left */
+@media(max-width:880px){
+ header nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+ header #mb{grid-column:1;grid-row:1}
+ header nav>a:first-child{grid-column:2;grid-row:1;justify-self:center}
+ #mb i:nth-child(2){margin-left:0;margin-right:6px}
+}
+#menu{left:0;right:auto;transform:translateX(-100%);border-radius:0 28px 28px 0;box-shadow:20px 0 60px -20px #0006;background:var(--ink) radial-gradient(120% 60% at 0 0,#5c3a1c 0,transparent 60%)}
+#menu.o{transform:none}
+#menu nav a{transform:translateX(-40px)}#menu.o nav a{transform:none}
+#mb{background:transparent;color:var(--ink);margin-left:-10px}#mb i{height:2.5px}
