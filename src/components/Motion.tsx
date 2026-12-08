@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { asset } from "@/lib/image-loader";
 
 const V: Record<string, gsap.TweenVars> = {
   up: { y: 70, opacity: 0 }, fade: { opacity: 0 }, scale: { scale: 0.88, opacity: 0 },
@@ -29,7 +30,7 @@ export function Motion() {
       pt.current?.classList.remove("out");
       pt.current?.classList.add("in");
       const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
-      setTimeout(() => router.push(url.pathname.replace(base, "") + url.hash), 600);
+      setTimeout(() => router.push(url.pathname.replace(base, "") + url.hash), 350);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -88,5 +89,9 @@ export function Motion() {
     return () => { ctx.revert(); off.forEach((f) => f()); window.removeEventListener("load", refresh); };
   }, [path]);
 
-  return <div id="pt" ref={pt} aria-hidden="true" />;
+  return (
+    <div id="pt" ref={pt} aria-hidden="true">
+      <img src={asset("/images/brand/kandyan-logo.png")} alt="" width={900} height={344} />
+    </div>
+  );
 }

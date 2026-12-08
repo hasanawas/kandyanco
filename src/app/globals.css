@@ -29,7 +29,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:var(--cr);font-weight:600;transition:background .3s}
 .btn:hover{background:#5c3a1c}.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.l:hover{background:var(--ink);color:var(--cr)}
 .btn svg{width:20px;height:20px}
-#pt{background:var(--y)}#menu{background:var(--ink);color:var(--cr)}#mb{background:var(--ink);color:var(--cr)}
+#menu{background:var(--ink);color:var(--cr)}#mb{background:var(--ink);color:var(--cr)}
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
 header.s{background:#fff8ecee;backdrop-filter:blur(12px);box-shadow:0 1px 0 #3d241014}
 nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -95,18 +95,32 @@ footer .bt{margin-top:50px;padding-top:22px;border-top:1px solid #fff8ec26;displ
  .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}.card{scroll-snap-align:start}
  .band .ph{min-height:320px}}
 #ph{display:flex;gap:8px 22px;flex-wrap:wrap}
-/* hero: four fanned photo cards, two from each range */
-.hero h1{font-size:clamp(44px,5vw,74px)}
-.hero .w{grid-template-columns:1fr 1.1fr}
-.f4{position:relative;height:min(68svh,580px)}
-.f4 img{position:absolute;top:40px;left:50%;width:min(42%,250px);aspect-ratio:900/1230;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 30px 60px -24px #3d241066;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.f4 img:nth-child(1){transform:translateX(-50%) translateX(-86%) translateY(40px) rotate(-11deg)}.f4 img:nth-child(2){transform:translateX(-50%) translateX(86%) translateY(40px) rotate(11deg)}
-.f4 img:nth-child(3){transform:translateX(-50%) translateX(-38%) rotate(-5deg)}.f4 img:nth-child(4){transform:translateX(-50%) translateX(38%) rotate(5deg)}
-.f4:hover img:nth-child(1){transform:translateX(-50%) translateX(-104%) translateY(30px) rotate(-15deg)}.f4:hover img:nth-child(2){transform:translateX(-50%) translateX(104%) translateY(30px) rotate(15deg)}
-.f4:hover img:nth-child(3){transform:translateX(-50%) translateX(-44%) translateY(-8px) rotate(-6deg)}.f4:hover img:nth-child(4){transform:translateX(-50%) translateX(44%) translateY(-8px) rotate(6deg)}
-.f4 .lb{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:26px}
+/* hero: swipeable fan of every product, heading below */
+.hero{min-height:0;padding:96px 0 40px}
+.hero .w{display:flex;flex-direction:column;align-items:center;gap:8px}
+.htx{text-align:center;max-width:760px}.htx .eb{justify-content:center}.htx p{margin-inline:auto}.htx .cta{justify-content:center}
+.hero h1{font-size:clamp(34px,5vw,64px)}.hero h1 em{color:#c98a00}
+.sfan{width:calc(100% + 2*max(5vw,18px));margin-inline:calc(-1*max(5vw,18px));max-width:none;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sfan .stage{position:relative;height:calc(min(56vw,320px)*1.367 + 96px)}
+.sfan .k{position:absolute;left:50%;top:22px;width:clamp(200px,56vw,320px);transform-origin:50% 120%;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s;-webkit-tap-highlight-color:transparent}
+.sfan .k img{width:100%;aspect-ratio:900/1230;object-fit:cover;border-radius:24px;border:6px solid #fff;box-shadow:0 30px 50px -24px #3d241070;pointer-events:none}
+.sfan .ar{position:absolute;top:44%;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;line-height:1;box-shadow:0 6px 16px -6px #3d241055;display:grid;place-items:center}
+.sfan .ar.l{left:max(14px,calc(50% - 330px))}.sfan .ar.r{right:max(14px,calc(50% - 330px))}
+.sfan .cap{text-align:center;margin-top:-8px;min-height:52px}.sfan .cap small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sfan .cap b{font-size:22px;letter-spacing:-.01em}
+.sfan .dots{display:flex;justify-content:center;gap:7px;margin:10px 0 18px}
+.sfan .dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#3d241030;transition:width .4s,background .4s}
+.sfan .dots button.on{width:24px;background:var(--ink)}
+@media(max-width:880px){.hero{padding-top:84px}.hero .w{gap:0}.hero p{font-size:17px;margin:14px auto 22px}.hero .cta{flex-direction:column;align-items:stretch;width:100%}.hero .cta .btn{justify-content:center}.htx{width:100%}}
 .gl{font-weight:600;font-size:15px;color:var(--mu);display:inline-flex;align-items:center;gap:8px}.gl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-@media(max-width:880px){.hero .w{grid-template-columns:1fr}.f4{height:330px;margin-top:20px}.f4 img{width:31%;top:10px;border-width:4px;border-radius:16px}.f4 .lb{bottom:0}}
+/* intro / page change: cream veil with the logo, fades away */
+#pt{background:var(--cr);display:grid;place-items:center;transform:none!important;animation:ptFade .6s ease-out 1.1s both}
+#pt img{width:150px;height:auto;opacity:0;animation:ptLogo .9s ease-out .05s forwards}
+#pt.out{animation:ptFade .6s ease-out .75s both}
+#pt.in{animation:ptShow .35s ease-out both}#pt.in img{animation:none;opacity:1}
+@keyframes ptLogo{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ptFade{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes ptShow{from{opacity:0}to{opacity:1}}
 /* one-line flavour sentence */
 .line{padding-top:clamp(40px,6vw,70px)}.line p{font-size:clamp(28px,3.4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.2;max-width:24ch}.line em{font-style:normal}
 .btn.yl{background:var(--y);color:var(--ink);margin-bottom:14px}.btn.yl:hover{background:#ffc93d}
@@ -133,3 +147,4 @@ a.sf:hover{transform:translateY(-8px)}
 @media(max-width:880px){.sd .tx{display:flex;flex-direction:column;align-items:flex-start}.sd .tx>p{margin:18px 0 24px}.sd .ph{aspect-ratio:1.6/1}
  .sfl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}.sf{scroll-snap-align:start}}
 .sd .three span{border-color:#3d241030}
+@media(min-width:881px){.sfan{overflow:visible;width:100%;margin-inline:0}}

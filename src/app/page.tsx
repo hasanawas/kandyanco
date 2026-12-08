@@ -3,13 +3,20 @@ import { products, about, carton, seedra } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 import { asset } from "@/lib/image-loader";
 import { Split } from "@/components/Split";
+import { HeroCards, type HeroCard } from "@/components/HeroCards";
 
-// Hero fan, back to front: two outer cards, then two inner cards. Two from each range.
-const fan = [
-  { id: "falooda", name: "Royal Falooda", photo: products[1].photo },
-  { id: "strawberry", name: "Seedra Strawberry", photo: seedra.flavours[3].photo },
-  { id: "almond", name: "Golden Almond", photo: products[0].photo },
-  { id: "mango", name: "Seedra Mango", photo: seedra.flavours[0].photo },
+// Hero product fan, in swipe order. Alternates the two ranges.
+// On phones every card shows in a swipeable row.
+const m = (id: string) => products.find((p) => p.id === id)!;
+const sd = (id: string) => seedra.flavours.find((f) => f.id === id)!;
+const cards: HeroCard[] = [
+  { id: "almond", name: "Golden Almond", range: "Milk Collection", photo: m("almond").photo, deep: m("almond").deep },
+  { id: "mango", name: "Mango", range: "Seedra", photo: sd("mango").photo, deep: sd("mango").deep },
+  { id: "falooda", name: "Royal Falooda", range: "Milk Collection", photo: m("falooda").photo, deep: m("falooda").deep },
+  { id: "strawberry", name: "Strawberry", range: "Seedra", photo: sd("strawberry").photo, deep: sd("strawberry").deep },
+  { id: "pista", name: "Velvet Pistachio", range: "Milk Collection", photo: m("pista").photo, deep: m("pista").deep },
+  { id: "green-apple", name: "Green Apple", range: "Seedra", photo: sd("green-apple").photo, deep: sd("green-apple").deep },
+  { id: "grape", name: "Grape", range: "Seedra", photo: sd("grape").photo, deep: sd("grape").deep },
 ];
 
 export default function Home() {
@@ -17,24 +24,16 @@ export default function Home() {
     <>
       <section className="hero" data-now>
         <div className="w">
-          <div>
+          <HeroCards cards={cards} />
+          <div className="htx">
             <span className="eb" data-r="fade"><i />Made in Sri Lanka</span>
-            <h1 data-split><Split text="Kandyan" /><br /><em><Split text="Milk Collection" /></em><br /><Split text="& Seedra" /></h1>
+            <h1 data-split><Split text="Kandyan" /> <em><Split text="Milk Collection" /></em> <Split text="& Seedra" /></h1>
             <p data-r="up" data-d=".3">
               Rich flavoured milks in glass bottles, and Seedra, our fruity basil seed drink. Two ranges, one Kandyan.
             </p>
             <div className="cta" data-r="up" data-d=".4">
               <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Order on WhatsApp</a>
               <Link className="btn l" href="/products/">See the products</Link>
-            </div>
-          </div>
-          <div className="f4" data-r="scale" data-d=".2">
-            {fan.map((p) => (
-              <img key={p.id} src={asset(p.photo)} alt={p.name} width={900} height={1230} />
-            ))}
-            <div className="lb">
-              <span className="gl" style={{ "--c": "#f2b723" } as React.CSSProperties}><i />Milk Collection</span>
-              <span className="gl" style={{ "--c": "#7cc242" } as React.CSSProperties}><i />Seedra</span>
             </div>
           </div>
         </div>
@@ -50,10 +49,6 @@ export default function Home() {
 
       <section className="sec w">
         <span className="eb" data-r="fade"><i />Kandyan Milk Collection</span>
-        <div className="hd">
-          <h2 data-split><Split text="Three flavours, one bottle" /></h2>
-          <p data-r="up">Every Kandyan drink comes sterilised in a 180 ml glass bottle with a gold crown cap.</p>
-        </div>
         <div className="cards" data-r="up" data-s>
           {products.map((p) => (
             <Link key={p.id} className="card" href={`/products/#${p.id}`}>
