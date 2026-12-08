@@ -17,7 +17,7 @@ export const site = {
   whatsapp: "94740883625",
   instagram: { handle: "@kandyan_co", url: "https://www.instagram.com/kandyan_co" },
   // Add the Facebook page URL here and it appears in the footer automatically.
-  facebook: "",
+  facebook: "https://www.facebook.com/share/1AG4Za1kwQ/",
 } as const;
 
 export function whatsappLink(message = "Hello Kandyan, I would like to place an order.") {
