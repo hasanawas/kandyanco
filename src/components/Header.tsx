@@ -20,6 +20,8 @@ export function Header() {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const l = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    if (open) l?.stop(); else l?.start();
   }, [open]);
   useEffect(() => setOpen(false), [path]);
 

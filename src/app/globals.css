@@ -241,3 +241,19 @@ header nav>a:first-child{grid-column:2;grid-row:1;justify-self:center}
 header .he{grid-column:3;grid-row:1;justify-self:end}
 header #mb:hover{background:#3d241010}
 #mb{border-radius:12px}
+/* menu icon: lines aligned left */
+#mb{align-items:flex-start;padding-left:13px}#mb i:nth-child(2){width:15px;margin:0!important}#mb:hover i:nth-child(2){width:22px}
+/* instant first view: no veil on first load, hero animates with CSS (no wait for scripts) */
+#pt{opacity:0;visibility:hidden;animation:none}#pt img{opacity:1;animation:none}
+#pt.in{visibility:visible;animation:ptShow .3s ease-out both}
+#pt.out{visibility:visible;animation:ptFade .35s ease-out .1s both}
+.htx>*,.sfan{animation:hIn .7s cubic-bezier(.22,1,.36,1) both}
+.sfan{animation-name:hFade;animation-duration:.6s}
+.htx>:nth-child(1){animation-delay:.05s}.htx>:nth-child(2){animation-delay:.12s}.htx>:nth-child(3){animation-delay:.2s}.htx>:nth-child(4){animation-delay:.28s}
+@keyframes hIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hFade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+/* smoother scrolling and paint */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+header.s{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff8ecf5}
+.sfan .k{will-change:transform;backface-visibility:hidden}
+.card,.sf,.cll li{backface-visibility:hidden}
