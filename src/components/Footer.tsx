@@ -23,9 +23,11 @@ export function Footer() {
         <div className="bt">
           <span>© {new Date().getFullYear()} {site.legalName} · Made in Sri Lanka</span>
           <span className="cr">
-            Built by <b>{b.name}</b>
-            <a href={`tel:${b.phone.tel}`}><IconPhone size={15} />{b.phone.display}</a>
-            <a href={b.linkedin} target="_blank" rel="noopener"><IconLinkedIn size={15} />LinkedIn</a>
+            <svg className="cd" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" /></svg>
+            <span className="by">Built by</span> <b>{b.name}</b>
+            <i className="dv" aria-hidden="true" />
+            <a href={b.linkedin} target="_blank" rel="noopener" aria-label={`${b.name} on LinkedIn`}><IconLinkedIn size={15} /></a>
+            <a href={`tel:${b.phone.tel}`} aria-label={`Call ${b.name}, ${b.phone.display}`}><IconPhone size={15} /></a>
           </span>
         </div>
       </div>
