@@ -297,3 +297,16 @@ footer .bt{align-items:center}
 .hero .htx>p{margin:14px auto 0}
 .hero .eb{margin-bottom:12px}
 .hero h1{text-wrap:balance;font-size:clamp(34px,4.6vw,64px)}
+/* Laptop/desktop: title on one line and fan sized to the screen height so the whole hero fits */
+@media(min-width:881px){
+ .hero{--ch:clamp(250px,calc(100svh - 385px),437px);padding-bottom:20px}
+ .hero h1{white-space:nowrap;font-size:clamp(36px,min(4.3vw,8svh),64px)}
+ .hero .htx>p{margin-top:10px;font-size:18px}
+ .hero .htx{margin-bottom:0}
+ .sfan .stage{height:calc(var(--ch) + 70px)}
+ .sfan .k{top:16px;width:calc(var(--ch)*.732)}
+ .sfan .k img{border-radius:20px;border-width:5px}
+ .sfan .ar{top:calc(16px + var(--ch)/2 - 23px)}
+ .sfan .ar.l{left:max(14px,calc(50% - var(--ch)*.732 - 40px))}.sfan .ar.r{right:max(14px,calc(50% - var(--ch)*.732 - 40px))}
+ .sfan .cap{min-height:44px}.sfan .dots{margin:6px 0 0}
+}
