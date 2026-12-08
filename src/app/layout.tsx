@@ -1,23 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Motion } from "@/components/Motion";
 import { JsonLd, organizationLd } from "@/components/JsonLd";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
-  display: "swap",
-});
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-outfit", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Kandyan & Co | Kandyan Milk Collection and Seedra",
+    default: "Kandyan Milk Collection | Made in Sri Lanka",
     template: "%s | Kandyan",
   },
   description: site.description,
@@ -29,14 +24,13 @@ export const metadata: Metadata = {
     "pistachio milk",
     "flavoured milk Sri Lanka",
     "Seedra by Kandyan",
-    "Mawanella",
   ],
   openGraph: {
     type: "website",
     siteName: "Kandyan",
     locale: "en_LK",
     url: "/",
-    title: "Kandyan & Co",
+    title: "Kandyan Milk Collection",
     description: site.description,
     images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Kandyan Golden Almond, Royal Falooda and Velvet Pistachio bottles" }],
   },
@@ -45,16 +39,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf5ec",
+  themeColor: "#fff8ec",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
-      <body className="min-h-dvh">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-cocoa focus:px-5 focus:py-3 focus:text-milk">
-          Skip to content
-        </a>
+    <html lang="en" className={outfit.variable}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Motion />
         <Header />
         <main id="main">{children}</main>
         <Footer />

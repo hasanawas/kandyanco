@@ -6,8 +6,7 @@ export const site = {
   // Public address of the site, used for SEO links. Set NEXT_PUBLIC_SITE_URL when hosting elsewhere.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kandyanco.com",
   description:
-    "Kandyan & Co, Mawanella, Sri Lanka. Home of the Kandyan Milk Collection and Seedra by Kandyan.",
-  locality: "Mawanella",
+    "Kandyan Milk Collection: Golden Almond, Royal Falooda and Velvet Pistachio flavoured milk drinks in 180 ml glass bottles. Made in Sri Lanka by Kandyan & Co.",
   country: "Sri Lanka",
   countryCode: "LK",
   phones: [
@@ -17,7 +16,7 @@ export const site = {
   // Number that receives WhatsApp orders, digits only with country code.
   whatsapp: "94740883625",
   instagram: { handle: "@kandyan_co", url: "https://www.instagram.com/kandyan_co" },
-  // Add the Facebook page URL here and the icon appears automatically.
+  // Add the Facebook page URL here and it appears in the footer automatically.
   facebook: "",
 } as const;
 
@@ -26,7 +25,8 @@ export function whatsappLink(message = "Hello Kandyan, I would like to place an 
 }
 
 export const nav = [
-  { href: "/milk", label: "Milk Collection" },
-  { href: "/seedra", label: "Seedra" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/products/", label: "Products" },
+  { href: "/products/#wholesale", label: "Wholesale" },
+  { href: "#contact", label: "Contact" },
 ] as const;
