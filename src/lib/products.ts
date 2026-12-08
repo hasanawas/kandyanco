@@ -67,9 +67,9 @@ export const seedra = {
   carton: "24 × 250 ml bottles per carton",
   photo: "/images/seedra/range.jpg",
   flavours: [
-    { id: "mango", name: "Mango", line: "Sunny, sweet and golden.", photo: "/images/seedra/mango.jpg", c: "#f5a623", deep: "#a15c00", soft: "#fdebc8" },
-    { id: "green-apple", name: "Green Apple", line: "Crisp, fresh and bright.", photo: "/images/seedra/green-apple.jpg", c: "#7cc242", deep: "#3d7a12", soft: "#e3f3d3" },
-    { id: "grape", name: "Grape", line: "Deep, rich and juicy.", photo: "/images/seedra/grape.jpg", c: "#7b3fa0", deep: "#5b2580", soft: "#ece0f4" },
-    { id: "strawberry", name: "Strawberry", line: "Sweet, pink and playful.", photo: "/images/seedra/strawberry.jpg", c: "#e8526f", deep: "#a8203c", soft: "#fbdde3" },
+    { id: "mango", name: "Mango", line: "Sunny, sweet and golden.", photo: "/images/seedra/photo-mango.jpg", c: "#f5a623", deep: "#a15c00", soft: "#fdebc8" },
+    { id: "green-apple", name: "Green Apple", line: "Crisp, fresh and bright.", photo: "/images/seedra/photo-green-apple.jpg", c: "#7cc242", deep: "#3d7a12", soft: "#e3f3d3" },
+    { id: "grape", name: "Grape", line: "Deep, rich and juicy.", photo: "/images/seedra/photo-grape.jpg", c: "#7b3fa0", deep: "#5b2580", soft: "#ece0f4" },
+    { id: "strawberry", name: "Strawberry", line: "Sweet, pink and playful.", photo: "/images/seedra/photo-strawberry.jpg", c: "#e8526f", deep: "#a8203c", soft: "#fbdde3" },
   ] as SeedraFlavour[],
 };

@@ -57,7 +57,7 @@ export default function Products() {
         <div className="sfl" data-r="up" data-s>
           {seedra.flavours.map((f) => (
             <article key={f.id} id={f.id} className="sf" style={{ "--k": f.c, "--s": f.soft, "--d": f.deep } as React.CSSProperties}>
-              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={472} height={1116} /></div>
+              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={900} height={1230} /></div>
               <h3>{f.name}</h3>
               <p>{f.line}</p>
               <a className="btn" href={whatsappLink(`Hello, I would like to order Seedra ${f.name}`)} target="_blank" rel="noopener">Order {f.name}</a>
