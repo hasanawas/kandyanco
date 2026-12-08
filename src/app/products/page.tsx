@@ -15,7 +15,7 @@ export default function Products() {
     <>
       <section className="ph1 w" data-now>
         <h1 data-split><Split text="Our products" /></h1>
-        <p data-r="up" data-d=".3">The Kandyan Milk Collection and Seedra basil seed drinks, made in Sri Lanka.</p>
+        <p data-r="up" data-d=".3">Milk Collection and Seedra. Made in Sri Lanka.</p>
         <div className="chips" data-r="up" data-d=".4" data-s>
           {products.map((p) => <a key={p.id} href={`#${p.id}`} style={{ color: p.deep }}>{p.name}</a>)}
           {seedra.flavours.map((f) => <a key={f.id} href={`#${f.id}`} style={{ color: f.deep }}>Seedra {f.name}</a>)}
@@ -72,7 +72,7 @@ export default function Products() {
           <span className="eb" data-r="fade"><i />Wholesale</span>
           <h2 data-split><Split text="Stock strong." /></h2>
           <p style={{ color: "var(--mu)", fontSize: 19, marginTop: 14 }} data-r="up">
-            High-demand flavours. Strong shelf presence. Fast turnover. Each master carton includes:
+            Fast-selling flavours. Each carton has:
           </p>
           <ul data-r="up" data-s>{carton.map((c) => <li key={c}>{c}</li>)}</ul>
           <a className="btn mag" href={whatsappLink("Hello, I would like to place a bulk order")} target="_blank" rel="noopener">Call for bulk orders</a>

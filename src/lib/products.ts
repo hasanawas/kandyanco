@@ -20,7 +20,7 @@ export const products: Product[] = [
     name: "Golden Almond",
     type: "Almond & Cardamom Infused Milk Drink",
     tag: "Our signature flavour",
-    text: "Made with real almonds and aromatic cardamom, this rich and creamy blend delivers natural energy, wholesome nutrition and a smooth traditional taste you'll love.",
+    text: "Real almonds and cardamom. Rich, creamy and smooth.",
     specs: ["180 ml", "Sterilised", "Premium quality ingredients"],
     notes: ["Almond", "Cardamom"],
     photo: "/images/fw/photo-almond.jpg",
@@ -31,7 +31,7 @@ export const products: Product[] = [
     name: "Royal Falooda",
     type: "Falooda Inspired Milk Drink",
     tag: "Our sweet indulgence",
-    text: "Infused with vermicelli, basil seeds and falooda flavour, this vibrant drink delivers a nostalgic dessert experience in a convenient bottle.",
+    text: "Rose, vermicelli and basil seeds. Dessert in a bottle.",
     specs: ["180 ml", "Sterilised", "Flavour inspired blend"],
     notes: ["Rose", "Vermicelli", "Basil seeds"],
     photo: "/images/fw/photo-falooda.jpg",
@@ -42,7 +42,7 @@ export const products: Product[] = [
     name: "Velvet Pistachio",
     type: "Pistachio Flavoured Milk Drink",
     tag: "Our nutty classic",
-    text: "Blended with the delicate taste of pistachios, this smooth milk drink offers a refreshing nutty experience with every sip.",
+    text: "Smooth, nutty pistachio in every sip.",
     specs: ["180 ml", "Sterilised", "Made with quality ingredients"],
     notes: ["Pistachio"],
     photo: "/images/fw/photo-pista.jpg",
@@ -50,8 +50,7 @@ export const products: Product[] = [
   },
 ];
 
-export const about =
-  "Inspired by nature's richness, our milk drinks blend wholesome ingredients with smooth, refreshing flavour. From pistachio to badam and falooda, every sip delivers pure natural goodness.";
+export const about = "Real ingredients. Smooth taste. Made in Sri Lanka.";
 
 export const carton = ["63 × 180 ml glass bottles (Milk Collection)", "24 × 250 ml bottles (Seedra)", "Secure packaging", "Retail-ready labelling", "Easy stacking and display"];
 
@@ -62,7 +61,7 @@ export const seedra = {
   name: "Seedra by Kandyan",
   type: "Basil Seed Drink",
   headline: "Little seeds,\nbig refreshment.",
-  text: "Seedra is our basil seed drink: a light, fruity sip with soft basil seeds floating in every bottle. Four bright flavours, in a 250 ml bottle made to go wherever you do.",
+  text: "Fruity drinks with soft basil seeds. Four flavours, 250 ml.",
   specs: ["250 ml", "4 flavours", "With basil seeds"],
   carton: "24 × 250 ml bottles per carton",
   photo: "/images/seedra/range.jpg",

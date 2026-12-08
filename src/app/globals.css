@@ -148,3 +148,29 @@ a.sf:hover{transform:translateY(-8px)}
  .sfl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}.sf{scroll-snap-align:start}}
 .sd .three span{border-color:#3d241030}
 @media(min-width:881px){.sfan{overflow:visible;width:100%;margin-inline:0}}
+/* top contact bar */
+.tb{background:var(--ink);color:var(--cr);font-size:14px;font-weight:500;height:38px;overflow:hidden;transition:height .4s cubic-bezier(.22,1,.36,1)}
+.tb .w{height:38px;display:flex;align-items:center;gap:22px}
+.tb a{display:inline-flex;align-items:center;gap:7px;opacity:.9;transition:opacity .3s}.tb a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.tb .so{margin-left:auto;display:flex;gap:4px}.tb .so a{width:30px;height:30px;justify-content:center;border-radius:50%}.tb .so a:hover{background:#fff8ec1f;text-decoration:none}
+.hero{padding-top:134px}.ph1{padding-top:188px}
+@media(max-width:880px){.tb .w{gap:16px;font-size:13px}.hero{padding-top:122px}}
+/* floating WhatsApp */
+.wafab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;height:60px;padding:0 15px;border-radius:99px;background:#25d366;color:#fff;font-weight:600;box-shadow:0 12px 30px -10px #128c4a99,0 2px 6px #0000001f;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;animation:fabIn .6s cubic-bezier(.22,1,.36,1) 1.6s both}
+.wafab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px -12px #128c4aaa,0 2px 6px #0000001f}
+.wafab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wafab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s cubic-bezier(.22,1,.36,1),padding .45s}
+.wafab:hover span,.wafab:focus-visible span{max-width:140px;padding-right:6px}
+.wafab:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 #25d36666;animation:fabRing 2.8s ease-out 3s 3}
+@keyframes fabIn{from{opacity:0;transform:translateY(20px) scale(.8)}}
+@keyframes fabRing{to{box-shadow:0 0 0 16px #25d36600}}
+@media(max-width:880px){.wafab{height:56px;padding:0 13px}}
+/* stockists */
+.cl{text-align:center}.cl .eb{justify-content:center}.cl h2{font-size:clamp(36px,4.6vw,64px)}
+.cll{list-style:none;padding:0;margin:36px auto 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:900px}
+.cll li{flex:0 1 260px;height:150px;background:#fff;border-radius:28px;display:grid;place-items:center;padding:22px 30px;box-shadow:0 1px 0 #3d241012;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.cll li:hover{transform:translateY(-6px);box-shadow:0 24px 44px -26px #3d241055}
+.cll img{width:100%;height:100%;object-fit:contain;min-height:0}
+.cl.sec{padding-block:clamp(50px,7vw,90px)}
+.cl>p{color:var(--mu)}
+@media(max-width:560px){.cll{gap:12px}.cll li{flex:1 1 calc(50% - 6px);height:120px;padding:16px 18px;border-radius:22px}}
