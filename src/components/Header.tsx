@@ -51,7 +51,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <a className="btn mag dk" href={whatsappLink()} target="_blank" rel="noopener">Order on WhatsApp</a>
+            <a className="btn mag dk" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
             <button id="mb" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>Menu</button>
           </nav>
         </div>

@@ -35,8 +35,8 @@ export default function Products() {
               <div className="ty" data-r="up">{p.type}</div>
               <p data-r="up">{p.text}</p>
               <div className="spec" data-r="up" data-s>{p.specs.map((s) => <span key={s}>{s}</span>)}</div>
-              <a className="btn mag" data-r="up" href={whatsappLink(`Hello, I would like to order ${p.name}`)} target="_blank" rel="noopener">
-                Order {p.name}
+              <a className="btn mag" data-r="up" href={whatsappLink(`Hello, I would like a wholesale price for ${p.name}`)} target="_blank" rel="noopener">
+                Wholesale enquiry
               </a>
             </div>
           </article>
@@ -60,7 +60,7 @@ export default function Products() {
               <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={900} height={1230} /></div>
               <h3>{f.name}</h3>
               <p>{f.line}</p>
-              <a className="btn" href={whatsappLink(`Hello, I would like to order Seedra ${f.name}`)} target="_blank" rel="noopener">Order {f.name}</a>
+              <a className="btn" href={whatsappLink(`Hello, I would like a wholesale price for Seedra ${f.name}`)} target="_blank" rel="noopener">Enquire</a>
             </article>
           ))}
         </div>
@@ -71,11 +71,8 @@ export default function Products() {
         <div>
           <span className="eb" data-r="fade"><i />Wholesale</span>
           <h2 data-split><Split text="Stock strong." /></h2>
-          <p style={{ color: "var(--mu)", fontSize: 19, marginTop: 14 }} data-r="up">
-            Fast-selling flavours. Each carton has:
-          </p>
           <ul data-r="up" data-s>{carton.map((c) => <li key={c}>{c}</li>)}</ul>
-          <a className="btn mag" href={whatsappLink("Hello, I would like to place a bulk order")} target="_blank" rel="noopener">Call for bulk orders</a>
+          <a className="btn mag" href={whatsappLink()} target="_blank" rel="noopener">Wholesale enquiry</a>
         </div>
       </section>
     </>
