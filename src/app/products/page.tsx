@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { products, carton } from "@/lib/products";
+import { products, carton, seedra } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 import { asset } from "@/lib/image-loader";
 import { Split } from "@/components/Split";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Golden Almond, Royal Falooda and Velvet Pistachio flavoured milk drinks in 180 ml glass bottles, plus Seedra by Kandyan and wholesale cartons. Made in Sri Lanka.",
+  description: "Golden Almond, Royal Falooda and Velvet Pistachio flavoured milk drinks in 180 ml glass bottles, plus Seedra basil seed drinks in Mango, Green Apple, Grape and Strawberry, and wholesale cartons. Made in Sri Lanka.",
   alternates: { canonical: "/products/" },
 };
 
@@ -15,10 +15,10 @@ export default function Products() {
     <>
       <section className="ph1 w" data-now>
         <h1 data-split><Split text="Our products" /></h1>
-        <p data-r="up" data-d=".3">Flavoured milk drinks, crafted in Sri Lanka and bottled in glass.</p>
+        <p data-r="up" data-d=".3">The Kandyan Milk Collection and Seedra basil seed drinks, made in Sri Lanka.</p>
         <div className="chips" data-r="up" data-d=".4" data-s>
           {products.map((p) => <a key={p.id} href={`#${p.id}`} style={{ color: p.deep }}>{p.name}</a>)}
-          <a href="#seedra">Seedra</a>
+          {seedra.flavours.map((f) => <a key={f.id} href={`#${f.id}`} style={{ color: f.deep }}>Seedra {f.name}</a>)}
           <a href="#wholesale">Wholesale</a>
         </div>
       </section>
@@ -43,14 +43,26 @@ export default function Products() {
         ))}
       </div>
 
-      <section className="w sec">
-        <div className="seed" id="seedra">
-          <img src={asset("/images/brand/seedra-logo.png")} alt="Seedra by Kandyan logo" data-r="scale" />
-          <div>
-            <h2 data-split><Split text="Seedra by Kandyan" /></h2>
-            <p data-r="up">Product photos are coming soon. Message us to hear what&apos;s in the range.</p>
-            <a className="btn mag" data-r="up" href={whatsappLink("Hello, I would like to know about Seedra")} target="_blank" rel="noopener">Ask about Seedra</a>
+      <section className="w sec sdw" id="seedra">
+        <div className="sd">
+          <div className="tx">
+            <img className="sl" src={asset("/images/brand/seedra-logo.png")} alt="Seedra by Kandyan" data-r="fade" />
+            <h2 data-split><Split text={seedra.headline} /></h2>
+            <div className="ty" data-r="up">{seedra.type}</div>
+            <p data-r="up">{seedra.text}</p>
+            <div className="three" data-r="up" data-s>{[...seedra.specs, seedra.carton].map((x) => <span key={x}>{x}</span>)}</div>
           </div>
+          <div className="ph"><img src={asset(seedra.photo)} alt="Seedra basil seed drinks in mango, green apple, grape and strawberry" data-p=".12" loading="lazy" /></div>
+        </div>
+        <div className="sfl" data-r="up" data-s>
+          {seedra.flavours.map((f) => (
+            <article key={f.id} id={f.id} className="sf" style={{ "--k": f.c, "--s": f.soft, "--d": f.deep } as React.CSSProperties}>
+              <div className="im"><img src={asset(f.photo)} alt={`Seedra ${f.name} bottle`} loading="lazy" width={472} height={1116} /></div>
+              <h3>{f.name}</h3>
+              <p>{f.line}</p>
+              <a className="btn" href={whatsappLink(`Hello, I would like to order Seedra ${f.name}`)} target="_blank" rel="noopener">Order {f.name}</a>
+            </article>
+          ))}
         </div>
       </section>
 

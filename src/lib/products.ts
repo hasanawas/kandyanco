@@ -53,4 +53,23 @@ export const products: Product[] = [
 export const about =
   "Inspired by nature's richness, our milk drinks blend wholesome ingredients with smooth, refreshing flavour. From pistachio to badam and falooda, every sip delivers pure natural goodness.";
 
-export const carton = ["63 × 180 ml glass bottles", "Secure packaging", "Retail-ready labelling", "Easy stacking and display"];
+export const carton = ["63 × 180 ml glass bottles (Milk Collection)", "24 × 250 ml bottles (Seedra)", "Secure packaging", "Retail-ready labelling", "Easy stacking and display"];
+
+// Seedra by Kandyan: basil seed drinks. Photos in public/images/seedra/ are cut from the range photo.
+export type SeedraFlavour = { id: string; name: string; line: string; photo: string; c: string; deep: string; soft: string };
+
+export const seedra = {
+  name: "Seedra by Kandyan",
+  type: "Basil Seed Drink",
+  headline: "Little seeds,\nbig refreshment.",
+  text: "Seedra is our basil seed drink: a light, fruity sip with soft basil seeds floating in every bottle. Four bright flavours, in a 250 ml bottle made to go wherever you do.",
+  specs: ["250 ml", "4 flavours", "With basil seeds"],
+  carton: "24 × 250 ml bottles per carton",
+  photo: "/images/seedra/range.jpg",
+  flavours: [
+    { id: "mango", name: "Mango", line: "Sunny, sweet and golden.", photo: "/images/seedra/mango.jpg", c: "#f5a623", deep: "#a15c00", soft: "#fdebc8" },
+    { id: "green-apple", name: "Green Apple", line: "Crisp, fresh and bright.", photo: "/images/seedra/green-apple.jpg", c: "#7cc242", deep: "#3d7a12", soft: "#e3f3d3" },
+    { id: "grape", name: "Grape", line: "Deep, rich and juicy.", photo: "/images/seedra/grape.jpg", c: "#7b3fa0", deep: "#5b2580", soft: "#ece0f4" },
+    { id: "strawberry", name: "Strawberry", line: "Sweet, pink and playful.", photo: "/images/seedra/strawberry.jpg", c: "#e8526f", deep: "#a8203c", soft: "#fbdde3" },
+  ] as SeedraFlavour[],
+};

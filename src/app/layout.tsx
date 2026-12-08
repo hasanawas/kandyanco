@@ -12,7 +12,7 @@ const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"]
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Kandyan Milk Collection | Made in Sri Lanka",
+    default: "Kandyan Milk Collection & Seedra | Made in Sri Lanka",
     template: "%s | Kandyan",
   },
   description: site.description,
