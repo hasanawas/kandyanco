@@ -18,6 +18,8 @@ export const site = {
   instagram: { handle: "@kandyan_co", url: "https://www.instagram.com/kandyan_co" },
   // Add the Facebook page URL here and it appears in the footer automatically.
   facebook: "https://www.facebook.com/share/1AG4Za1kwQ/",
+  // Website credit shown at the bottom of the footer.
+  builtBy: { name: "Hasan Nawas", phone: { display: "+94 77 707 7470", tel: "+94777077470" }, linkedin: "https://www.linkedin.com/in/hasan-nawas" },
 } as const;
 
 export function whatsappLink(message = "Hello Kandyan, I would like to place an order.") {
