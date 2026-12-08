@@ -22,7 +22,7 @@ export const site = {
   builtBy: { name: "Hasan Nawas", phone: { display: "+94 77 707 7470", tel: "+94777077470" }, linkedin: "https://www.linkedin.com/in/hasan-nawas" },
 } as const;
 
-export function whatsappLink(message = "Hello Kandyan, I would like to place an order.") {
+export function whatsappLink(message = "Hello Kandyan, I would like to make a wholesale enquiry.") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 

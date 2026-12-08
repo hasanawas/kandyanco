@@ -52,6 +52,9 @@ export const products: Product[] = [
 
 export const about = "Real ingredients. Smooth taste. Made in Sri Lanka.";
 
+// Quality points shown on the landing page (from the catalogue).
+export const quality = ["Premium quality ingredients", "Sterilised", "Secure packaging", "Retail-ready labelling"];
+
 export const carton = ["63 × 180 ml glass bottles (Milk Collection)", "24 × 250 ml bottles (Seedra)", "Secure packaging", "Retail-ready labelling", "Easy stacking and display"];
 
 // Seedra by Kandyan: basil seed drinks. Photos in public/images/seedra/ are cut from the range photo.
