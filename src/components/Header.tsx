@@ -44,14 +44,7 @@ export function Header() {
             <Link href="/" aria-label="Kandyan home">
               <img className="lg" src={asset("/images/brand/kandyan-logo.webp")} alt="Kandyan" width={900} height={344} />
             </Link>
-            <ul className="dk">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link className={isOn(n.href) ? "on" : ""} href={n.href}>{n.label}</Link>
-                </li>
-              ))}
-            </ul>
-            <a className="btn mag dk" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
+            <a className="btn mag dk he" href={whatsappLink()} target="_blank" rel="noopener">Enquiry</a>
             <button id="mb" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}><i /><i /><i /></button>
           </nav>
         </div>
