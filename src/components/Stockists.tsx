@@ -38,6 +38,7 @@ export function Stockists() {
     s.addEventListener("mouseenter", hold);
     s.addEventListener("mouseleave", release);
     s.addEventListener("wheel", () => pause(), { passive: true });
+    s.addEventListener("stk-pause", () => pause(3500));
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, []);
@@ -49,9 +50,21 @@ export function Stockists() {
       </li>
     ));
 
+  const step = (dir: number) => {
+    const s = el.current;
+    if (!s) return;
+    const tile = (s.querySelector("li") as HTMLElement | null)?.offsetWidth ?? 176;
+    s.dispatchEvent(new Event("stk-pause"));
+    s.scrollBy({ left: dir * (tile + 14) * 2, behavior: "smooth" });
+  };
+
   return (
-    <div className="stk" ref={el} role="region" aria-label="Stores that stock Kandyan" tabIndex={0}>
-      <ul>{row(false)}{row(true)}</ul>
+    <div className="stkw">
+      <button className="ar l" aria-label="Previous stores" onClick={() => step(-1)}>‹</button>
+      <div className="stk" ref={el} role="region" aria-label="Stores that stock Kandyan" tabIndex={0}>
+        <ul>{row(false)}{row(true)}</ul>
+      </div>
+      <button className="ar r" aria-label="More stores" onClick={() => step(1)}>›</button>
     </div>
   );
 }
