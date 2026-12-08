@@ -292,3 +292,8 @@ footer .cr a{width:36px;height:36px;border-radius:50%;border:1px solid #c98a0066
 footer .cr a:hover{background:var(--ink);border-color:var(--ink);color:var(--cr);text-decoration:none}
 @media(max-width:560px){footer .bt{justify-content:center;text-align:center}footer .cr{font-size:14px}}
 footer .bt{align-items:center}
+/* hero: title first, product fan below */
+.hero .htx{margin-bottom:clamp(8px,2vw,20px)}
+.hero .htx>p{margin:14px auto 0}
+.hero .eb{margin-bottom:12px}
+.hero h1{text-wrap:balance;font-size:clamp(34px,4.6vw,64px)}

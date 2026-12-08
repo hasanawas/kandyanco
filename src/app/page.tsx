@@ -25,7 +25,6 @@ export default function Home() {
       <link rel="preload" as="image" href={asset(cards[0].photo)} fetchPriority="high" />
       <section className="hero">
         <div className="w">
-          <HeroCards cards={cards} />
           <div className="htx">
             <span className="eb"><i />Made in Sri Lanka</span>
             <h1>Kandyan <em>Milk Collection</em> & Seedra</h1>
@@ -33,6 +32,7 @@ export default function Home() {
               Premium flavoured milks and basil seed drinks.
             </p>
           </div>
+          <HeroCards cards={cards} />
         </div>
       </section>
 
