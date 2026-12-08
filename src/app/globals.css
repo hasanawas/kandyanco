@@ -234,3 +234,10 @@ footer .cr a{display:inline-flex;gap:6px;align-items:center}footer .cr a:hover{c
 #menu.o{transform:none}
 #menu nav a{transform:translateX(-40px)}#menu.o nav a{transform:none}
 #mb{background:transparent;color:var(--ink);margin-left:-10px}#mb i{height:2.5px}
+/* same header on every device: menu left, logo centred, Enquiry right (laptop/tablet) */
+header nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header #mb{display:flex;grid-column:1;grid-row:1;justify-self:start}
+header nav>a:first-child{grid-column:2;grid-row:1;justify-self:center}
+header .he{grid-column:3;grid-row:1;justify-self:end}
+header #mb:hover{background:#3d241010}
+#mb{border-radius:12px}
